@@ -378,12 +378,14 @@
         }
 
         .project-points li::before {
-            content: "→";
+            content: "•";
             position: absolute;
             left: 0;
             color: var(--accent);
-            font-size: 0.75rem;
-            top: 0.05em;
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.3;
+            top: 0;
         }
 
         /* ── SKILLS ── */
@@ -604,11 +606,11 @@
     <!-- HERO -->
     <section id="hero">
         <div class="container">
-            <span class="hero-tag">Available for Internship</span>
+            <span class="hero-tag">OPEN TO WORK</span>
             <h1 class="hero-name">Muhd<br /><em>Alyas</em></h1>
             <p class="hero-bio">
                 Software Engineering student at City University Malaysia. I build
-                backend systems and APIs — from RESTful services and distributed
+                backend systems and APIs, from RESTful services and distributed
                 architectures to financial-grade integrations with Java and Spring Boot.
             </p>
             <div class="hero-actions">
@@ -637,7 +639,7 @@
                     <p>
                         With hands-on experience in Java, Spring Boot, and REST API design,
                         I enjoy tackling problems that require careful architecture decisions.
-                        Currently seeking an internship where I can contribute to robust
+                        Currently seeking an opportunity where I can contribute to robust
                         backend systems.
                     </p>
                 </div>
@@ -654,7 +656,7 @@
                     </div>
                     <div class="fact-card">
                         <div class="fact-label">CGPA</div>
-                        <div class="fact-value">3.88 / 4.00</div>
+                        <div class="fact-value">3.86 / 4.00</div>
                     </div>
                     <div class="fact-card">
                         <div class="fact-label">Location</div>
@@ -673,6 +675,38 @@
                 <h2 class="section-title">Projects</h2>
             </div>
             <div class="projects-grid">
+
+                <!-- Distributed Job Scheduler -->
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <div>
+                            <div class="project-title">Distributed Job Scheduler</div>
+                            <div class="project-subtitle">
+                                Plugin-Based Scheduling Framework with Multi-Node Support
+                            </div>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/Alyas100/ditributed-job-scheduler" target="_blank"
+                                rel="noopener noreferrer" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                    <div class="project-stack">
+                        <span class="tag">Java 17</span>
+                        <span class="tag">Spring Boot</span>
+                        <span class="tag">Hazelcast</span>
+                        <span class="tag">ExecutorService</span>
+                        <span class="tag">Cron Expressions</span>
+                        <span class="tag">Maven</span>
+                    </div>
+                    <ul class="project-points">
+                        <li>Designed a modular, multi-module scheduling framework with a plugin architecture.</li>
+                        <li>New job types can be added by implementing a simple interface, with no changes to the core engine.</li>
+                        <li>Implemented multi-node coordination and leader election using Hazelcast, enabled via a Spring profile.</li>
+                        <li>Built a concurrent worker pool with Java's ExecutorService for high-throughput job execution.</li>
+                        <li>Supports cron-expression-based scheduling.</li>
+                        <li>Exposed a REST API for job management (CRUD, immediate execution, status checks) and cluster health monitoring.</li>
+                    </ul>
+                </div>
 
                 <!-- LHDN e-Invoice API -->
                 <div class="project-card reveal">
@@ -697,22 +731,12 @@
                         <span class="tag">REST API</span>
                     </div>
                     <ul class="project-points">
-                        <li>
-                            Built a Spring Boot REST API that models the LHDN (Lembaga Hasil
-                            Dalam Negeri) e-Invoice submission flow, supporting invoice
-                            creation with full Jakarta field validation and custom business
-                            rule enforcement.
-                        </li>
-                        <li>
-                            Implemented paginated invoice listing with multi-field filtering
-                            (supplier TIN, buyer TIN, invoice number, date range) and full
-                            Spring Data Pageable support for sort, page, and size parameters.
-                        </li>
-                        <li>
-                            Exposed lookup endpoints by database ID and business key
-                            (invoiceNumber), returning structured 404 responses on missing
-                            records — reflecting real-world API contract standards.
-                        </li>
+                        <li>Built a Spring Boot REST API modelling the LHDN (Lembaga Hasil Dalam Negeri) e-Invoice submission flow.</li>
+                        <li>Supports invoice creation with full Jakarta field validation and custom business rule enforcement.</li>
+                        <li>Implemented paginated invoice listing with filtering by supplier TIN, buyer TIN, invoice number, and date range.</li>
+                        <li>Full Spring Data Pageable support for sort, page, and size parameters.</li>
+                        <li>Exposed lookup endpoints by database ID and business key (invoiceNumber).</li>
+                        <li>Returns structured 404 responses on missing records, following real-world API contract standards.</li>
                     </ul>
                 </div>
 
@@ -739,64 +763,12 @@
                         <span class="tag">REST API</span>
                     </div>
                     <ul class="project-points">
-                        <li>
-                            Developed a RESTful e-wallet service supporting wallet creation,
-                            balance lookup, peer-to-peer fund transfers, and full transaction
-                            history — seeded with test wallets on startup for rapid
-                            development.
-                        </li>
-                        <li>
-                            Enforced strict input validation on Malaysian mobile number
-                            format and transfer amounts, returning structured 400 and 409
-                            error responses to reflect real financial API contract standards.
-                        </li>
-                        <li>
-                            Designed the transaction history endpoint to return all wallet
-                            activity (as sender or receiver) ordered by latest timestamp,
-                            with proper 404 handling for non-existent wallets.
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Distributed Job Scheduler -->
-                <div class="project-card reveal">
-                    <div class="project-header">
-                        <div>
-                            <div class="project-title">Distributed Job Scheduler</div>
-                            <div class="project-subtitle">
-                                Plugin-Based Scheduling Framework with Multi-Node Support
-                            </div>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Alyas100/ditributed-job-scheduler" target="_blank"
-                                rel="noopener noreferrer" class="project-link">GitHub</a>
-                        </div>
-                    </div>
-                    <div class="project-stack">
-                        <span class="tag">Java 17</span>
-                        <span class="tag">Spring Boot</span>
-                        <span class="tag">Hazelcast</span>
-                        <span class="tag">ExecutorService</span>
-                        <span class="tag">Cron Expressions</span>
-                        <span class="tag">Maven</span>
-                    </div>
-                    <ul class="project-points">
-                        <li>
-                            Designed a modular, multi-module job scheduling framework with a
-                            plugin architecture — allowing new job types to be added by
-                            implementing a simple interface without touching the core engine.
-                        </li>
-                        <li>
-                            Implemented distributed multi-node coordination and leader
-                            election using Hazelcast, activated via a Spring profile, with a
-                            concurrent worker pool via Java's ExecutorService for
-                            high-throughput job execution.
-                        </li>
-                        <li>
-                            Exposed a full REST API for managing jobs (CRUD, immediate
-                            execution, status checks) and cluster health monitoring, with
-                            cron-expression-based scheduling support.
-                        </li>
+                        <li>Developed a RESTful e-wallet service with wallet creation, balance lookup, peer-to-peer transfers, and transaction history.</li>
+                        <li>Seeded test wallets on startup for rapid development.</li>
+                        <li>Enforced strict validation on Malaysian mobile number format and transfer amounts.</li>
+                        <li>Returns structured 400 and 409 error responses, reflecting real financial API contract standards.</li>
+                        <li>Transaction history returns all activity (as sender or receiver), ordered by latest timestamp.</li>
+                        <li>Proper 404 handling for non-existent wallets.</li>
                     </ul>
                 </div>
 
